@@ -1,6 +1,4 @@
 extends Node
-class_name GPSNavigation
-
 signal navigation_updated(distance_remaining: float, next_instruction: String)
 
 var route_points: PackedVector3Array = PackedVector3Array()
