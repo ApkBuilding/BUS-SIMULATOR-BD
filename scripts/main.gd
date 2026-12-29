@@ -5,16 +5,23 @@ extends Node3D
 
 var day_time := 0.42
 var route_props: Node3D
+var bus: BusController
 
 func _ready() -> void:
 	print("Bangladesh Bus Simulator: playable prototype loaded.")
 	HelperSession.begin_new_game()
+	bus = get_node_or_null("PrototypeBus") as BusController
 	_build_test_roadside()
+	if bus:
+		GarageManager.apply_to_bus(bus)
+		GPSNavigation.set_route(PackedVector3Array([Vector3(0, 0, 6), Vector3(0, 0, -40), Vector3(0, 0, -120)]))
 	var passengers = get_node_or_null("/root/PassengerManager")
 	if passengers:
 		passengers.board_passengers(12)
 
 func _process(delta: float) -> void:
+	if bus:
+		GPSNavigation.update_position(bus.global_position)
 	day_time = fposmod(day_time + delta * 0.002, 1.0)
 	var angle := day_time * TAU
 	sun.rotation.x = -angle
@@ -26,6 +33,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			weather.cycle_weather()
 		elif event.keycode == KEY_H:
 			print("Horn!")
+		elif event.keycode == KEY_G and bus:
+			GarageManager.set_paint(Color(randf(), randf(), randf()))
+			GarageManager.apply_to_bus(bus)
 		elif event.keycode == KEY_P:
 			var passengers = get_node_or_null("/root/PassengerManager")
 			if passengers:
