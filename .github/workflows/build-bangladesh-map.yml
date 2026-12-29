@@ -1,0 +1,35 @@
+name: Build Bangladesh road map pack
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  build-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenStreetMap tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osmium-tool
+      - name: Download public Bangladesh OSM extract
+        run: |
+          curl -L --fail --retry 3 https://download.geofabrik.de/asia/bangladesh-latest.osm.pbf -o bangladesh.osm.pbf
+      - name: Extract roads and convert to GeoJSON
+        run: |
+          mkdir -p data
+          osmium tags-filter bangladesh.osm.pbf w/highway -o bangladesh-roads.osm.pbf
+          osmium export bangladesh-roads.osm.pbf -o data/bangladesh_roads.geojson --overwrite
+          printf '© OpenStreetMap contributors. Data available under ODbL 1.0.\n' > data/OSM_ATTRIBUTION.txt
+          du -h data/bangladesh_roads.geojson
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BUSBD-Bangladesh-Road-Map-Pack
+          path: data/
+          retention-days: 30
