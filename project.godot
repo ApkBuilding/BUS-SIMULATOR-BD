@@ -1,10 +1,15 @@
-; Bangladesh Bus Simulator - Godot 4 starter project
+; Bangladesh Bus Simulator - Godot 4 project
 config_version=5
 
 [application]
 config/name="Bangladesh Bus Simulator"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+HelperSession="*res://scripts/helper_session.gd"
+RouteManager="*res://scripts/route_manager.gd"
+PassengerManager="*res://scripts/passenger_manager.gd"
 
 [display]
 window/size/viewport_width=1280
