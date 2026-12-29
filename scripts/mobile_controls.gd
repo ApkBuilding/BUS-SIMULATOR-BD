@@ -11,12 +11,14 @@ var speed_label: Label
 var route_label: Label
 var passenger_label: Label
 var weather_label: Label
+var gps_label: Label
 
 func _ready() -> void:
 	_build_hud()
 	var weather = get_parent().get_node_or_null("WeatherController")
 	if weather:
 		weather.weather_changed.connect(_on_weather_changed)
+	GPSNavigation.navigation_updated.connect(_on_navigation_updated)
 	var passenger_manager = get_node_or_null("/root/PassengerManager")
 	if passenger_manager:
 		passenger_manager.passenger_count_changed.connect(_on_passenger_count_changed)
@@ -53,6 +55,9 @@ func _build_hud() -> void:
 	weather_label = Label.new()
 	weather_label.text = "WEATHER  Clear"
 	info.add_child(weather_label)
+	gps_label = Label.new()
+	gps_label.text = "GPS  Route loaded"
+	info.add_child(gps_label)
 
 	var left_group := HBoxContainer.new()
 	left_group.anchor_left = 0.0
@@ -82,6 +87,11 @@ func _build_hud() -> void:
 	weather_button.custom_minimum_size = Vector2(125, 42)
 	weather_button.pressed.connect(_cycle_weather)
 	right_group.add_child(weather_button)
+	var garage_button := Button.new()
+	garage_button.text = "GARAGE PAINT"
+	garage_button.custom_minimum_size = Vector2(125, 42)
+	garage_button.pressed.connect(_cycle_garage_paint)
+	right_group.add_child(garage_button)
 
 func _add_hold_button(parent: Control, caption: String, control_name: String) -> void:
 	var button := Button.new()
@@ -106,6 +116,22 @@ func _cycle_weather() -> void:
 func _on_weather_changed(name: String) -> void:
 	if weather_label:
 		weather_label.text = "WEATHER  " + name
+
+func _cycle_garage_paint() -> void:
+	var paints := [Color(0.82, 0.12, 0.08), Color(0.08, 0.28, 0.72), Color(0.9, 0.72, 0.08), Color(0.12, 0.52, 0.24)]
+	var current: Color = GarageManager.selected_paint
+	var next_index := 0
+	for i in range(paints.size()):
+		if current.is_equal_approx(paints[i]):
+			next_index = (i + 1) % paints.size()
+			break
+	GarageManager.set_paint(paints[next_index])
+	if bus:
+		GarageManager.apply_to_bus(bus)
+
+func _on_navigation_updated(distance_remaining: float, instruction: String) -> void:
+	if gps_label:
+		gps_label.text = "GPS  %s | %.0f m" % [instruction, distance_remaining]
 
 func _on_passenger_count_changed(count: int) -> void:
 	if passenger_label:
