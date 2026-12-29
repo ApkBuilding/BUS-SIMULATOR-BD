@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/weather_controller.gd" id="2_weather"]
+[ext_resource type="PackedScene" path="res://scenes/prototype_bus.tscn" id="3_bus"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -33,3 +34,6 @@ mesh = SubResource("Plane_ground")
 
 [node name="PlayerStart" type="Marker3D" parent="."]
 position = Vector3(0, 1, 6)
+
+[node name="PrototypeBus" parent="." instance=ExtResource("3_bus")]
+position = Vector3(0, 1.5, 0)
