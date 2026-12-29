@@ -1,0 +1,118 @@
+{
+  "country": "Bangladesh",
+  "divisions": [
+    {
+      "name": "Dhaka",
+      "districts": [
+        "Dhaka",
+        "Faridpur",
+        "Gazipur",
+        "Gopalganj",
+        "Kishoreganj",
+        "Madaripur",
+        "Manikganj",
+        "Munshiganj",
+        "Narayanganj",
+        "Narsingdi",
+        "Rajbari",
+        "Shariatpur",
+        "Tangail"
+      ],
+      "hub": "Dhaka"
+    },
+    {
+      "name": "Chattogram",
+      "districts": [
+        "Bandarban",
+        "Brahmanbaria",
+        "Chandpur",
+        "Chattogram",
+        "Cumilla",
+        "Cox's Bazar",
+        "Feni",
+        "Khagrachhari",
+        "Lakshmipur",
+        "Noakhali",
+        "Rangamati"
+      ],
+      "hub": "Chattogram"
+    },
+    {
+      "name": "Khulna",
+      "districts": [
+        "Bagerhat",
+        "Chuadanga",
+        "Jashore",
+        "Jhenaidah",
+        "Khulna",
+        "Kushtia",
+        "Magura",
+        "Meherpur",
+        "Narail",
+        "Satkhira"
+      ],
+      "hub": "Khulna"
+    },
+    {
+      "name": "Rajshahi",
+      "districts": [
+        "Bogura",
+        "Joypurhat",
+        "Naogaon",
+        "Natore",
+        "Chapainawabganj",
+        "Pabna",
+        "Rajshahi",
+        "Sirajganj"
+      ],
+      "hub": "Rajshahi"
+    },
+    {
+      "name": "Rangpur",
+      "districts": [
+        "Dinajpur",
+        "Gaibandha",
+        "Kurigram",
+        "Lalmonirhat",
+        "Nilphamari",
+        "Panchagarh",
+        "Rangpur",
+        "Thakurgaon"
+      ],
+      "hub": "Rangpur"
+    },
+    {
+      "name": "Sylhet",
+      "districts": [
+        "Habiganj",
+        "Moulvibazar",
+        "Sunamganj",
+        "Sylhet"
+      ],
+      "hub": "Sylhet"
+    },
+    {
+      "name": "Barishal",
+      "districts": [
+        "Barguna",
+        "Barishal",
+        "Bhola",
+        "Jhalokati",
+        "Patuakhali",
+        "Pirojpur"
+      ],
+      "hub": "Barishal"
+    },
+    {
+      "name": "Mymensingh",
+      "districts": [
+        "Jamalpur",
+        "Mymensingh",
+        "Netrokona",
+        "Sherpur"
+      ],
+      "hub": "Mymensingh"
+    }
+  ],
+  "note": "District names and division grouping are included as route/map data. Accurate road geometry, coordinates, terrain and landmarks must be added from licensed/open geospatial datasets before claiming a geographically exact playable map."
+}
