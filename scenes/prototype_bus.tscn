@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/bus_controller.gd" id="1_bus"]
+
+[sub_resource type="BoxMesh" id="Box_bus"]
+size = Vector3(2.6, 2.8, 8.0)
+
+[sub_resource type="BoxShape3D" id="Box_collision"]
+size = Vector3(2.6, 2.8, 8.0)
+
+[sub_resource type="StandardMaterial3D" id="Material_bus"]
+albedo_color = Color(0.82, 0.12, 0.08, 1)
+metallic = 0.15
+roughness = 0.55
+
+[node name="PrototypeBus" type="CharacterBody3D"]
+script = ExtResource("1_bus")
+position = Vector3(0, 1.5, 0)
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_bus")
+material_override = SubResource("Material_bus")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Box_collision")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 2.5, 7.0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+current = true
+fov = 72.0
