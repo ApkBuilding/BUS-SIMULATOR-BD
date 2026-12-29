@@ -12,6 +12,7 @@ RouteManager="*res://scripts/route_manager.gd"
 PassengerManager="*res://scripts/passenger_manager.gd"
 GPSNavigation="*res://scripts/gps_navigation.gd"
 GarageManager="*res://scripts/garage_manager.gd"
+ModImportManager="*res://scripts/mod_import_manager.gd"
 
 [display]
 window/size/viewport_width=1280
