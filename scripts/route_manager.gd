@@ -1,5 +1,4 @@
 extends Node
-class_name RouteManager
 
 signal route_selected(from_district: String, to_district: String)
 
