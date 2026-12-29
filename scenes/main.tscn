@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/weather_controller.gd" id="2_weather"]
 [ext_resource type="PackedScene" path="res://scenes/prototype_bus.tscn" id="3_bus"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="4_mobile"]
+[ext_resource type="Script" path="res://scripts/traffic_manager.gd" id="5_traffic"]
+[ext_resource type="Script" path="res://scripts/passenger_visuals.gd" id="6_passengers"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -47,6 +49,12 @@ position = Vector3(0, 1, 6)
 
 [node name="PrototypeBus" parent="." instance=ExtResource("3_bus")]
 position = Vector3(0, 1.4, 0)
+
+[node name="TrafficManager" type="Node3D" parent="."]
+script = ExtResource("5_traffic")
+
+[node name="PassengerVisuals" type="Node3D" parent="."]
+script = ExtResource("6_passengers")
 
 [node name="MobileControls" type="CanvasLayer" parent="."]
 script = ExtResource("4_mobile")
