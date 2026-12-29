@@ -1,6 +1,4 @@
 extends Node
-class_name GarageManager
-
 signal bus_configuration_changed(configuration: Dictionary)
 
 var owned_buses: Array[Dictionary] = [
