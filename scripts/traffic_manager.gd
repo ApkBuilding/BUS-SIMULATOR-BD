@@ -1,8 +1,8 @@
 extends Node3D
 class_name TrafficManager
 
-@export_range(0, 60) var vehicle_count := 18
-@export var road_half_width := 5.0
+@export_range(0, 60) var vehicle_count := 24
+@export var road_half_width := 4.0
 @export var route_length := 180.0
 @export var spawn_spacing := 13.0
 var vehicles: Array[Node3D] = []
@@ -29,11 +29,12 @@ func _spawn_vehicle(index: int) -> void:
 	var vehicle := CharacterBody3D.new()
 	vehicle.name = "Traffic_" + str(data.name).replace(" ", "_") + "_" + str(index)
 	vehicle.set_script(load("res://scripts/traffic_vehicle.gd"))
+	var direction := -1.0 if index % 2 == 0 else 1.0
 	vehicle.set("cruise_speed", float(data.speed) * rng.randf_range(0.85, 1.15))
 	vehicle.set("route_length", route_length)
-	vehicle.set("lane_offset", rng.randf_range(-0.65, 0.65))
 	vehicle.set("vehicle_kind", str(data.kind))
-	var lane := -road_half_width if index % 2 == 0 else road_half_width
+	vehicle.set("travel_direction", direction)
+	var lane := -road_half_width if direction < 0.0 else road_half_width
 	vehicle.position = Vector3(lane, float(data.size.y) * 0.5, -float(index) * spawn_spacing - 18.0)
 	var body := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
@@ -44,6 +45,20 @@ func _spawn_vehicle(index: int) -> void:
 	material.roughness = 0.82
 	body.material_override = material
 	vehicle.add_child(body)
+	var wheel_material := StandardMaterial3D.new()
+	wheel_material.albedo_color = Color(0.025, 0.025, 0.03)
+	for side in [-1.0, 1.0]:
+		for z in [-float(data.size.z) * 0.32, float(data.size.z) * 0.32]:
+			var wheel := MeshInstance3D.new()
+			var wheel_mesh := CylinderMesh.new()
+			wheel_mesh.top_radius = 0.22
+			wheel_mesh.bottom_radius = 0.22
+			wheel_mesh.height = 0.12
+			wheel.mesh = wheel_mesh
+			wheel.rotation.z = PI * 0.5
+			wheel.position = Vector3(side * float(data.size.x) * 0.52, -float(data.size.y) * 0.34, z)
+			wheel.material_override = wheel_material
+			vehicle.add_child(wheel)
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
 	shape.size = data.size
