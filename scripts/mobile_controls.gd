@@ -133,7 +133,7 @@ func _zoom_reset() -> void:
 	if camera_rig: camera_rig.reset_zoom()
 
 func _open_import() -> void:
-	var manager := get_node_or_null("/root/ModImportManager") as ModImportManager
+	var manager := get_node_or_null("/root/ModImportManager") as Node
 	if manager:
 		manager.import_finished.connect(_on_import_finished, CONNECT_ONE_SHOT)
 		manager.import_failed.connect(_on_import_failed, CONNECT_ONE_SHOT)
