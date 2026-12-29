@@ -1,5 +1,4 @@
 extends Node
-class_name PassengerManager
 
 signal passenger_count_changed(count: int)
 signal fare_collected(amount: int)
