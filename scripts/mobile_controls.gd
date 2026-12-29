@@ -89,6 +89,8 @@ func _build_hud() -> void:
 	_add_action_button(tools, "ZOOM -", _zoom_out)
 	_add_action_button(tools, "ZOOM 1x", _zoom_reset)
 	_add_action_button(tools, "IMPORT MOD/OBB", _open_import)
+	_add_action_button(tools, "GRAPHICS", _open_graphics_menu)
+	_add_action_button(tools, "MAP", _open_map_menu)
 
 	import_status = Label.new()
 	import_status.position = Vector2(250, 60)
@@ -151,3 +153,33 @@ func _on_navigation_updated(distance_remaining: float, instruction: String) -> v
 	if gps_label: gps_label.text = "GPS %s | %.0f m" % [instruction, distance_remaining]
 func _on_passenger_count_changed(count: int) -> void:
 	if passenger_label: passenger_label.text = "PASSENGERS " + str(count)
+
+
+func _open_graphics_menu() -> void:
+	var popup := PopupMenu.new()
+	popup.add_item("Low", 0)
+	popup.add_item("Medium", 1)
+	popup.add_item("High", 2)
+	popup.add_item("Ultra", 3)
+	popup.id_pressed.connect(func(id: int) -> void:
+		var names := ["Low", "Medium", "High", "Ultra"]
+		GraphicsSettings.apply_preset(names[id])
+		import_status.text = "Graphics: " + names[id]
+	)
+	hud_root.add_child(popup)
+	popup.position = Vector2i(250, 115)
+	popup.popup()
+
+func _open_map_menu() -> void:
+	var popup := PopupMenu.new()
+	var maps: Array = MapCatalog.get_maps()
+	for i in range(maps.size()):
+		popup.add_item(str(maps[i].name), i)
+	popup.id_pressed.connect(func(id: int) -> void:
+		var entry: Dictionary = maps[id]
+		MapCatalog.select_map(str(entry.id))
+		import_status.text = "Selected route: " + str(entry.name) + " (map data pending)"
+	)
+	hud_root.add_child(popup)
+	popup.position = Vector2i(350, 115)
+	popup.popup()
