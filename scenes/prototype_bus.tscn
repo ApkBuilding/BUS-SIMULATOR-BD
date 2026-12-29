@@ -15,7 +15,6 @@ roughness = 0.55
 
 [node name="PrototypeBus" type="CharacterBody3D"]
 script = ExtResource("1_bus")
-position = Vector3(0, 1.5, 0)
 
 [node name="Body" type="MeshInstance3D" parent="."]
 mesh = SubResource("Box_bus")
