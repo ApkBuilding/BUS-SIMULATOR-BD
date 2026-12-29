@@ -1,6 +1,4 @@
 extends Node
-class_name MapCatalog
-
 signal map_selected(map_id: String, display_name: String)
 const MAPS := [
 	{"id":"dhaka_chattogram","name":"Dhaka — Chattogram","division":"Dhaka / Chattogram","status":"prototype"},
