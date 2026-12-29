@@ -1,6 +1,4 @@
 extends Node
-class_name MultiplayerManager
-
 signal connected(player_id: String)
 signal disconnected
 signal room_joined(room: String, players: Array)
