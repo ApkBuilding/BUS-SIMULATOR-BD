@@ -1,5 +1,4 @@
 extends Node
-class_name HelperSession
 
 signal memory_cleared
 signal session_resumed
