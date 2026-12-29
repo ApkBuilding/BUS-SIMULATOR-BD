@@ -1,17 +1,21 @@
 # Bangladesh Bus Simulator
 
-An original Godot 4 project for a Bangladesh-focused 3D bus driving game.
+An original Godot 4 Bangladesh-focused 3D bus simulator prototype.
 
-## Implemented in this repository
-- Godot 4 project and starter 3D bus scene.
-- Keyboard driving: W/Up accelerate, S/Down brake, A/Left and D/Right steer.
-- Runtime-built Android touch HUD with steering, accelerator, brake, speed and status display.
-- Weather presets (clear, cloudy, rain, fog, storm), automatic cycling and a HUD weather button.
-- Day/night lighting cycle.
-- Passenger count and fare collection foundation (P key).
-- Helper session memory: session starts fresh on game launch; app pause/resume retains data for up to 300 seconds; longer absence clears it.
-- Bangladesh divisions and 64 district reference list.
-- Starter road markings and roadside vegetation for a local prototype scene.
+## Current repository features
+- Godot 4 project with a starter 3D bus scene and keyboard driving.
+- Runtime Android touch HUD: steering, accelerator, brake, speed, weather, GPS status and garage paint controls.
+- Basic bus exterior detailing: side/front glass and wheels.
+- Day/night lighting and weather presets: clear, cloudy, rain, fog and storm.
+- Passenger count with a 40-seat capacity and fare collection foundation.
+- Low-poly roadside passenger placeholders.
+- Basic traffic vehicle spawning and movement prototype.
+- GPS waypoint tracking prototype.
+- Garage manager with bus selection data and paint customization.
+- Bangladesh divisions and 64-district reference list.
+- OSM GeoJSON road-line loader prototype and map data preparation guide.
+- Helper session memory: starts fresh per game launch; app pause/resume retains memory for up to 300 seconds; longer absence clears it.
+- GitHub Actions headless Godot validation workflow.
 
 ## Controls
 - W / Up: accelerate
@@ -20,8 +24,22 @@ An original Godot 4 project for a Bangladesh-focused 3D bus driving game.
 - M: cycle weather
 - H: horn placeholder
 - P: collect current passenger fares
+- G: cycle garage paint (desktop)
+- Android: on-screen steering, accelerator, brake, weather and garage paint buttons
 
-## Important scope status
-This is still a playable prototype foundation, not a completed 100% simulator. The local road and roadside objects are illustrative only. The 64-district JSON is a reference list, not a geographically accurate Bangladesh map. A complete map requires licensed/open geospatial road, river and boundary datasets, conversion into optimized 3D tiles, and extensive asset work. Detailed bus models/interiors, passenger and traffic AI, route GPS, terminals, ferry/bridge gameplay, sounds, fuel/garage/customization, save system and final Android export/testing remain outstanding.
+## Map status — important
+A full, geographically accurate Bangladesh 3D map is **not included yet**. The district JSON is a name reference list, not district polygons or connected roads. The OSM GeoJSON loader is a foundation and requires a prepared `data/bangladesh_roads.geojson` dataset. See [docs/REAL_MAP_PIPELINE.md](docs/REAL_MAP_PIPELINE.md). Do not describe the current prototype as a complete all-district map.
 
-No APK build or Godot editor validation is claimed by this README.
+## Remaining work before a complete release
+- Acquire and attribute verified open geospatial data for all Bangladesh districts.
+- Build connected road graph, district boundaries, terrain, rivers, bridges, ferries, towns, terminals and streaming map tiles.
+- Replace primitive bus and passenger placeholders with detailed, optimized 3D models, interiors and animations.
+- Implement traffic lane-following, overtaking, signals, collision avoidance and road rules.
+- Implement GPS route planning over a real road graph, route stops and destination arrival.
+- Complete garage inventory, upgrades, livery editor and persistence.
+- Add engine, horn, ambience, rain and traffic audio; real rain particles and wet-road effects.
+- Add gameplay progression, ticketing, fuel, missions, settings and accessibility.
+- Run Godot validation, fix all reported errors, export Android APK and test on physical devices.
+
+## Build and verification status
+GitHub Actions now has a headless Godot validation workflow. A green run is required before calling the project parse-validated. No successful Android APK export or full gameplay test is claimed yet.
