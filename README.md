@@ -1,25 +1,27 @@
 # Bangladesh Bus Simulator
 
-A Godot 4 project for an original Bangladesh-focused 3D bus driving simulator.
+An original Godot 4 project for a Bangladesh-focused 3D bus driving game.
 
-## Current repository foundation
-- Godot 4 project configuration and a starter 3D scene
-- Day/night lighting controller
-- Weather presets: clear, cloudy, rain, fog and storm
-- Bangladesh division and 64-district reference data
-- District route selection foundation
-- Basic bus movement controller
-- Passenger count and fare tracking foundation
-- Traffic spawning foundation
-- Helper session memory logic: resumes within five minutes; clears after the resume window
-- Mobile touch-control script foundation
+## Implemented in this repository
+- Godot 4 project and starter 3D bus scene.
+- Keyboard driving: W/Up accelerate, S/Down brake, A/Left and D/Right steer.
+- Runtime-built Android touch HUD with steering, accelerator, brake, speed and status display.
+- Weather presets (clear, cloudy, rain, fog, storm), automatic cycling and a HUD weather button.
+- Day/night lighting cycle.
+- Passenger count and fare collection foundation (P key).
+- Helper session memory: session starts fresh on game launch; app pause/resume retains data for up to 300 seconds; longer absence clears it.
+- Bangladesh divisions and 64 district reference list.
+- Starter road markings and roadside vegetation for a local prototype scene.
 
-## Planned game systems
-- Bangladesh map with roads, rivers, bridges, towns, villages and terminals
-- Realistic buses, interiors, sounds, traffic AI and passenger models
-- Route navigation, stops, ticketing, fuel, garage and bus customization
-- Rain particles, thunder, wet-road visuals, fog and road-condition effects
-- Android-friendly UI and desktop controls
+## Controls
+- W / Up: accelerate
+- S / Down: brake
+- A / Left and D / Right: steer
+- M: cycle weather
+- H: horn placeholder
+- P: collect current passenger fares
 
-## Accuracy and build status
-The district list is geographic reference data, not a completed road-accurate 3D map. Real road geometry and landmarks still need to be sourced from suitable open/licensed geospatial data and converted into game assets. The scripts are a development foundation and have not yet been validated in a Godot editor or exported to APK. No finished APK is available yet.
+## Important scope status
+This is still a playable prototype foundation, not a completed 100% simulator. The local road and roadside objects are illustrative only. The 64-district JSON is a reference list, not a geographically accurate Bangladesh map. A complete map requires licensed/open geospatial road, river and boundary datasets, conversion into optimized 3D tiles, and extensive asset work. Detailed bus models/interiors, passenger and traffic AI, route GPS, terminals, ferry/bridge gameplay, sounds, fuel/garage/customization, save system and final Android export/testing remain outstanding.
+
+No APK build or Godot editor validation is claimed by this README.
