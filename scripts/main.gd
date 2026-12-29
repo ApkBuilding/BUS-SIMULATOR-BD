@@ -12,6 +12,7 @@ func _ready() -> void:
 	HelperSession.begin_new_game()
 	bus = get_node_or_null("PrototypeBus") as BusController
 	_build_test_roadside()
+	_create_traffic_signal()
 	if bus:
 		GarageManager.apply_to_bus(bus)
 		GPSNavigation.set_route(PackedVector3Array([Vector3(0, 0, 6), Vector3(0, 0, -40), Vector3(0, 0, -120)]))
@@ -82,3 +83,10 @@ func _build_test_roadside() -> void:
 			tree.material_override = tree_material
 			tree.position = Vector3(side * (10.0 + float(i % 3) * 2.0), 2.1, -float(i) * 14.0)
 			add_child(tree)
+
+func _create_traffic_signal() -> void:
+	var signal_node := Node3D.new()
+	signal_node.name = "TrafficSignal"
+	signal_node.set_script(load("res://scripts/traffic_signal.gd"))
+	signal_node.position = Vector3(7.0, 0.0, -78.0)
+	add_child(signal_node)
