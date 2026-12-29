@@ -1,0 +1,10 @@
+{
+  "name": "busbd-multiplayer-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebSocket room server for Bangladesh Bus Simulator",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
