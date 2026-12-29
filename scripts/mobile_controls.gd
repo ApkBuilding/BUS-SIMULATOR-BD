@@ -1,5 +1,4 @@
 extends CanvasLayer
-## Runtime-built touch HUD. All buttons are usable on Android and keyboard remains available on desktop.
 @export var bus_path: NodePath = NodePath("../PrototypeBus")
 @onready var bus: BusController = get_node_or_null(bus_path) as BusController
 
@@ -8,12 +7,14 @@ var brake_touch := false
 var left_touch := false
 var right_touch := false
 var speed_label: Label
-var route_label: Label
+var gps_label: Label
 var passenger_label: Label
 var weather_label: Label
-var gps_label: Label
+var camera_rig: BusCameraRig
+var import_status: Label
 
 func _ready() -> void:
+	camera_rig = bus.get_node_or_null("CameraRig") as BusCameraRig if bus else null
 	_build_hud()
 	var weather = get_parent().get_node_or_null("WeatherController")
 	if weather:
@@ -26,79 +27,89 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if bus == null:
 		return
-	var steer := float(right_touch) - float(left_touch)
-	bus.set_controls(float(throttle_touch), float(brake_touch), steer)
+	bus.set_controls(float(throttle_touch), float(brake_touch), float(right_touch) - float(left_touch))
 	if speed_label:
-		speed_label.text = "SPEED  %03d km/h" % int(absf(bus.speed) * 3.6)
+		speed_label.text = "D  %03d km/h" % int(absf(bus.speed) * 3.6)
 
 func _build_hud() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(root)
-
-	var panel := PanelContainer.new()
-	panel.position = Vector2(16, 16)
-	panel.custom_minimum_size = Vector2(250, 112)
-	root.add_child(panel)
+	var top := PanelContainer.new()
+	top.position = Vector2(18, 14)
+	top.custom_minimum_size = Vector2(220, 100)
+	root.add_child(top)
 	var info := VBoxContainer.new()
-	panel.add_child(info)
+	top.add_child(info)
 	speed_label = Label.new()
-	speed_label.text = "SPEED  000 km/h"
+	speed_label.text = "D 000 km/h"
 	info.add_child(speed_label)
-	route_label = Label.new()
-	route_label.text = "ROUTE  Dhaka → Chattogram"
-	info.add_child(route_label)
 	passenger_label = Label.new()
-	passenger_label.text = "PASSENGERS  0"
+	passenger_label.text = "PASSENGERS 0"
 	info.add_child(passenger_label)
 	weather_label = Label.new()
-	weather_label.text = "WEATHER  Clear"
+	weather_label.text = "WEATHER Clear"
 	info.add_child(weather_label)
 	gps_label = Label.new()
-	gps_label.text = "GPS  Route loaded"
+	gps_label.text = "GPS Route loaded"
 	info.add_child(gps_label)
 
-	var left_group := HBoxContainer.new()
-	left_group.anchor_left = 0.0
-	left_group.anchor_top = 1.0
-	left_group.anchor_bottom = 1.0
-	left_group.offset_left = 18
-	left_group.offset_top = -112
-	left_group.offset_bottom = -18
-	root.add_child(left_group)
-	_add_hold_button(left_group, "◀", "left")
-	_add_hold_button(left_group, "▶", "right")
+	var steering := HBoxContainer.new()
+	steering.anchor_left = 0.0
+	steering.anchor_top = 1.0
+	steering.anchor_bottom = 1.0
+	steering.offset_left = 20
+	steering.offset_top = -112
+	steering.offset_bottom = -18
+	root.add_child(steering)
+	_add_hold_button(steering, "◀ STEER", "left", Vector2(108, 72))
+	_add_hold_button(steering, "STEER ▶", "right", Vector2(108, 72))
 
-	var right_group := VBoxContainer.new()
-	right_group.anchor_left = 1.0
-	right_group.anchor_top = 1.0
-	right_group.anchor_right = 1.0
-	right_group.anchor_bottom = 1.0
-	right_group.offset_left = -150
-	right_group.offset_top = -190
-	right_group.offset_right = -18
-	right_group.offset_bottom = -18
-	root.add_child(right_group)
-	_add_hold_button(right_group, "ACCELERATE", "accelerator")
-	_add_hold_button(right_group, "BRAKE", "brake")
+	var pedals := VBoxContainer.new()
+	pedals.anchor_left = 1.0
+	pedals.anchor_top = 1.0
+	pedals.anchor_right = 1.0
+	pedals.anchor_bottom = 1.0
+	pedals.offset_left = -145
+	pedals.offset_top = -170
+	pedals.offset_right = -18
+	pedals.offset_bottom = -18
+	root.add_child(pedals)
+	_add_hold_button(pedals, "ACCELERATOR", "accelerator", Vector2(125, 64))
+	_add_hold_button(pedals, "BRAKE", "brake", Vector2(125, 64))
+
+	var tools := HBoxContainer.new()
+	tools.position = Vector2(250, 18)
+	root.add_child(tools)
+	_add_action_button(tools, "CAM", _next_camera)
+	_add_action_button(tools, "ZOOM +", _zoom_in)
+	_add_action_button(tools, "ZOOM -", _zoom_out)
+	_add_action_button(tools, "ZOOM 1x", _zoom_reset)
+	_add_action_button(tools, "IMPORT MOD/OBB", _open_import)
+
+	import_status = Label.new()
+	import_status.position = Vector2(250, 60)
+	root.add_child(import_status)
 	var weather_button := Button.new()
 	weather_button.text = "WEATHER"
-	weather_button.custom_minimum_size = Vector2(125, 42)
+	weather_button.position = Vector2(250, 92)
 	weather_button.pressed.connect(_cycle_weather)
-	right_group.add_child(weather_button)
-	var garage_button := Button.new()
-	garage_button.text = "GARAGE PAINT"
-	garage_button.custom_minimum_size = Vector2(125, 42)
-	garage_button.pressed.connect(_cycle_garage_paint)
-	right_group.add_child(garage_button)
+	root.add_child(weather_button)
 
-func _add_hold_button(parent: Control, caption: String, control_name: String) -> void:
+func _add_hold_button(parent: Control, caption: String, control_name: String, size: Vector2) -> void:
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(92, 52)
+	button.custom_minimum_size = size
 	button.button_down.connect(set_control.bind(control_name, true))
 	button.button_up.connect(set_control.bind(control_name, false))
+	parent.add_child(button)
+
+func _add_action_button(parent: Control, caption: String, action: Callable) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.custom_minimum_size = Vector2(88, 42)
+	button.pressed.connect(action)
 	parent.add_child(button)
 
 func set_control(control_name: String, pressed: bool) -> void:
@@ -108,31 +119,33 @@ func set_control(control_name: String, pressed: bool) -> void:
 		"left": left_touch = pressed
 		"right": right_touch = pressed
 
+func _next_camera() -> void:
+	if camera_rig: camera_rig.next_camera()
+func _zoom_in() -> void:
+	if camera_rig: camera_rig.zoom_in()
+func _zoom_out() -> void:
+	if camera_rig: camera_rig.zoom_out()
+func _zoom_reset() -> void:
+	if camera_rig: camera_rig.reset_zoom()
+
+func _open_import() -> void:
+	var manager := get_node_or_null("/root/ModImportManager") as ModImportManager
+	if manager:
+		manager.import_finished.connect(_on_import_finished, CONNECT_ONE_SHOT)
+		manager.import_failed.connect(_on_import_failed, CONNECT_ONE_SHOT)
+		manager.open_import_dialog(get_parent().get_node_or_null("ImportUI") if get_parent().has_node("ImportUI") else self)
+
+func _on_import_finished(file_name: String, destination: String) -> void:
+	import_status.text = "Imported: " + file_name + " → " + destination
+func _on_import_failed(message: String) -> void:
+	import_status.text = message
+
 func _cycle_weather() -> void:
 	var weather = get_parent().get_node_or_null("WeatherController")
-	if weather:
-		weather.cycle_weather()
-
+	if weather: weather.cycle_weather()
 func _on_weather_changed(name: String) -> void:
-	if weather_label:
-		weather_label.text = "WEATHER  " + name
-
-func _cycle_garage_paint() -> void:
-	var paints := [Color(0.82, 0.12, 0.08), Color(0.08, 0.28, 0.72), Color(0.9, 0.72, 0.08), Color(0.12, 0.52, 0.24)]
-	var current: Color = GarageManager.selected_paint
-	var next_index := 0
-	for i in range(paints.size()):
-		if current.is_equal_approx(paints[i]):
-			next_index = (i + 1) % paints.size()
-			break
-	GarageManager.set_paint(paints[next_index])
-	if bus:
-		GarageManager.apply_to_bus(bus)
-
+	if weather_label: weather_label.text = "WEATHER " + name
 func _on_navigation_updated(distance_remaining: float, instruction: String) -> void:
-	if gps_label:
-		gps_label.text = "GPS  %s | %.0f m" % [instruction, distance_remaining]
-
+	if gps_label: gps_label.text = "GPS %s | %.0f m" % [instruction, distance_remaining]
 func _on_passenger_count_changed(count: int) -> void:
-	if passenger_label:
-		passenger_label.text = "PASSENGERS  " + str(count)
+	if passenger_label: passenger_label.text = "PASSENGERS " + str(count)
