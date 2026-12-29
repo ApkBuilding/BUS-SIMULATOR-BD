@@ -15,6 +15,9 @@ tonemap_mode = 2
 [sub_resource type="PlaneMesh" id="Plane_ground"]
 size = Vector2(100, 200)
 
+[sub_resource type="BoxShape3D" id="Ground_collision"]
+size = Vector3(100, 1, 200)
+
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
@@ -33,11 +36,17 @@ script = ExtResource("2_weather")
 position = Vector3(0, -0.1, -85)
 mesh = SubResource("Plane_ground")
 
+[node name="GroundBody" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.6, -85)
+
+[node name="GroundCollision" type="CollisionShape3D" parent="GroundBody"]
+shape = SubResource("Ground_collision")
+
 [node name="PlayerStart" type="Marker3D" parent="."]
 position = Vector3(0, 1, 6)
 
 [node name="PrototypeBus" parent="." instance=ExtResource("3_bus")]
-position = Vector3(0, 1.5, 0)
+position = Vector3(0, 1.4, 0)
 
 [node name="MobileControls" type="CanvasLayer" parent="."]
 script = ExtResource("4_mobile")
