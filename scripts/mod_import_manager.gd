@@ -1,6 +1,4 @@
 extends Node
-class_name ModImportManager
-
 signal import_finished(file_name: String, destination: String)
 signal import_failed(message: String)
 
