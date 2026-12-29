@@ -1,29 +1,25 @@
-# BUS SIMULATOR BD
+# Bangladesh Bus Simulator
 
-An original Bangladesh-themed bus simulation project.
+A Godot 4 project for an original Bangladesh-focused 3D bus driving simulator.
 
-## Current development status
-
-This repository was created empty. The first source commit adds the helper-session core and its integration notes. The full 3D driving game, bus assets, maps, audio, traffic, and platform build pipeline are not implemented yet.
-
-## Helper session rule
-
-- Background/pause and return within 5 minutes: keep the current in-memory helper session.
-- Return after more than 5 minutes: clear the helper session and start fresh.
-- Fully restarting/reloading the game: start a fresh session.
-- The helper does not write session memory to persistent storage.
-
-The five-minute rule is based on elapsed wall-clock time while the game is not active, not on a repeating five-minute deletion timer during normal play.
-
-## Integration
-
-Import `HelperSession` from `src/helper-memory.js`. Call `pause()` when the game is backgrounded and `resume()` when it becomes active again. Call `reset()` when starting a new game.
+## Current repository foundation
+- Godot 4 project configuration and a starter 3D scene
+- Day/night lighting controller
+- Weather presets: clear, cloudy, rain, fog and storm
+- Bangladesh division and 64-district reference data
+- District route selection foundation
+- Basic bus movement controller
+- Passenger count and fare tracking foundation
+- Traffic spawning foundation
+- Helper session memory logic: resumes within five minutes; clears after the resume window
+- Mobile touch-control script foundation
 
 ## Planned game systems
+- Bangladesh map with roads, rivers, bridges, towns, villages and terminals
+- Realistic buses, interiors, sounds, traffic AI and passenger models
+- Route navigation, stops, ticketing, fuel, garage and bus customization
+- Rain particles, thunder, wet-road visuals, fog and road-condition effects
+- Android-friendly UI and desktop controls
 
-- Original 3D Bangladeshi bus and cabin
-- Touch steering, accelerator, brake, gear, horn, lights, and camera controls
-- Roads, terminals, stops, traffic, passengers, routes, and scenery
-- Day/night and weather
-- Bus helper with voice/text commands and session memory
-- Android and desktop support (engine/platform decision pending)
+## Accuracy and build status
+The district list is geographic reference data, not a completed road-accurate 3D map. Real road geometry and landmarks still need to be sourced from suitable open/licensed geospatial data and converted into game assets. The scripts are a development foundation and have not yet been validated in a Godot editor or exported to APK. No finished APK is available yet.
