@@ -15,6 +15,7 @@ GarageManager="*res://scripts/garage_manager.gd"
 ModImportManager="*res://scripts/mod_import_manager.gd"
 GraphicsSettings="*res://scripts/graphics_settings.gd"
 MapCatalog="*res://scripts/map_catalog.gd"
+MultiplayerManager="*res://scripts/multiplayer_manager.gd"
 
 [display]
 window/size/viewport_width=1280
