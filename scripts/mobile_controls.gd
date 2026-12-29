@@ -12,6 +12,7 @@ var passenger_label: Label
 var weather_label: Label
 var camera_rig: BusCameraRig
 var import_status: Label
+var hud_root: Control
 
 func _ready() -> void:
 	camera_rig = bus.get_node_or_null("CameraRig") as BusCameraRig if bus else null
@@ -33,6 +34,7 @@ func _process(_delta: float) -> void:
 
 func _build_hud() -> void:
 	var root := Control.new()
+	hud_root = root
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(root)
@@ -133,7 +135,7 @@ func _open_import() -> void:
 	if manager:
 		manager.import_finished.connect(_on_import_finished, CONNECT_ONE_SHOT)
 		manager.import_failed.connect(_on_import_failed, CONNECT_ONE_SHOT)
-		manager.open_import_dialog(get_parent().get_node_or_null("ImportUI") if get_parent().has_node("ImportUI") else self)
+		manager.open_import_dialog(hud_root)
 
 func _on_import_finished(file_name: String, destination: String) -> void:
 	import_status.text = "Imported: " + file_name + " → " + destination
