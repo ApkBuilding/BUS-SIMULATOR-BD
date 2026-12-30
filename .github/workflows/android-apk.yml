@@ -63,7 +63,10 @@ jobs:
           KEYSTORE="$RUNNER_TEMP/busbd-debug.keystore"
           APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
           keytool -genkeypair -noprompt -keystore "$KEYSTORE" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
-          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out build/BUSBD.apk build/BUSBD-debug-unsigned.apk
+          ZIPALIGN="$ANDROID_HOME/build-tools/34.0.0/zipalign"
+          "$ZIPALIGN" -f -p 4 build/BUSBD-debug-unsigned.apk build/BUSBD-aligned.apk
+          "$ZIPALIGN" -c -p 4 4 build/BUSBD-aligned.apk
+          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out build/BUSBD.apk build/BUSBD-aligned.apk
           "$APKSIGNER" verify --verbose build/BUSBD.apk
           test -s build/BUSBD.apk
       - uses: actions/upload-artifact@v4
