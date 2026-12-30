@@ -55,10 +55,19 @@ jobs:
       - name: Export debug APK
         run: |
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/BUSBD-debug.apk
+          godot --headless --path . --export-debug "Android" build/BUSBD-debug-unsigned.apk
+      - name: Sign and verify installable APK
+        run: |
+          set -euo pipefail
+          KEYSTORE="$RUNNER_TEMP/busbd-debug.keystore"
+          APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          keytool -genkeypair -noprompt -keystore "$KEYSTORE" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out build/BUSBD.apk build/BUSBD-debug-unsigned.apk
+          "$APKSIGNER" verify --verbose build/BUSBD.apk
+          test -s build/BUSBD.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: BUSBD-Android-Debug-APK
-          path: build/BUSBD-debug.apk
+          name: BUSBD-Installable-Android-APK
+          path: build/BUSBD.apk
           if-no-files-found: error
           retention-days: 14
