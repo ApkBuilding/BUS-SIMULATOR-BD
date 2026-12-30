@@ -68,6 +68,8 @@ jobs:
           "$ZIPALIGN" -c -p 4 build/BUSBD-aligned.apk
           "$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out build/BUSBD.apk build/BUSBD-aligned.apk
           "$APKSIGNER" verify --verbose build/BUSBD.apk
+          "$ZIPALIGN" -c -p 4 build/BUSBD.apk
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging build/BUSBD.apk
           test -s build/BUSBD.apk
       - uses: actions/upload-artifact@v4
         with:
